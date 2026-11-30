@@ -1,4 +1,21 @@
-# CDC with Debezium, Kafka, Postgres, Docker
+# Transaction CDC Streaming: Postgres → Debezium → Kafka
+
+**Captures every insert and update on a transactions table as a full before/after event in Kafka, with an audit layer that records who changed which column and what it was before.**
+
+## What I built on top of a standard Debezium setup
+
+- **Full row images:** `REPLICA IDENTITY FULL` plus the `pgoutput` plugin, so every update event carries both the before and the after state
+- **Column-level audit trail:** PL/pgSQL triggers stamp `modified_by` / `modified_at` and write a JSONB `change_info` diff (old → new per changed column), so downstream consumers get a self-describing change history
+- **One-command stack:** Docker Compose with health checks and dependency ordering for Postgres, Kafka, Kafka Connect + Debezium, and Control Center; the connector is registered through the Kafka Connect REST API
+- **Realistic load:** a Faker + psycopg2 generator for synthetic financial transactions
+
+## Why it matters
+
+CDC is how warehouses and lakehouses stay in sync with OLTP systems without nightly full loads. The same pattern (log-based capture, full row images, idempotent consumers) shows up in the MDM platform I run at work.
+
+---
+
+## Setup guide
 
 * [Overview](#overview) 🌐
 * [System Architecture](#system-architecture) 🏛️
