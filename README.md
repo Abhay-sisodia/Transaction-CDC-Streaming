@@ -17,20 +17,19 @@ CDC is how warehouses and lakehouses stay in sync with OLTP systems without nigh
 
 ## Setup guide
 
-* [Overview](#overview) 🌐
-* [System Architecture](#system-architecture) 🏛️
-* [Prerequisites](#prerequisites) 🛠️
-* [Installation](#installation) 🚀
-* [Docker Services](#docker-services) 🐳
-    * [Zookeeper](#zookeeper) 🐘
-    * [Kafka Broker](#kafka-broker) 🚀
-    * [Debezium](#debezium) 🔄
-    * [Debezium UI](#debezium-ui) 💻
-    * [Postgres](#postgres) 🐘
-* [Getting Started](#getting-started) 🚦
-* [Customization](#customization) 🛠️
-* [References](#references) 📖
-
+* [Overview](#overview)
+* [System Architecture](#system-architecture)
+* [Prerequisites](#prerequisites)
+* [Installation](#installation)
+* [Docker Services](#docker-services)
+    * [Zookeeper](#zookeeper)
+    * [Kafka Broker](#kafka-broker)
+    * [Debezium](#debezium)
+    * [Debezium UI](#debezium-ui)
+    * [Postgres](#postgres)
+* [Getting Started](#getting-started)
+* [Customization](#customization)
+* [References](#references)
 
 ## Overview
 This project demonstrates the implementation of a Change Data Capture (CDC) system using Debezium, Kafka, Postgres, and Docker. The system generates simulated financial transactions using a Python script and inserts them into a PostgreSQL database. It is particularly useful for setting up a test environment for CDC with Debezium. The script uses the faker library to create realistic yet fictitious transaction data.
@@ -93,14 +92,13 @@ You should see all services listed as 'running'.
 ### Shutting Down
 To stop and remove the containers, networks, and volumes, run:
 
-
 ```
 docker-compose down
 ```
 ## Customization
 You can modify the Docker Compose file to suit your needs. For example, you might want to persist data in Postgres by adding a volume for the Postgres service.
 
-⚠️ Note This setup is intended for development and testing purposes. For production environments, consider additional factors like security, scalability, and data persistence.
+ Note This setup is intended for development and testing purposes. For production environments, consider additional factors like security, scalability, and data persistence.
 
 ## References
 - [Debezium Documentation](https://debezium.io/documentation/reference/stable/index.html)
